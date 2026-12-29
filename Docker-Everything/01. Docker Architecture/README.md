@@ -1,8 +1,6 @@
 # Docker Architecture
 
-\
-
-## 1. Introduction
+## 1. Intrduction
 
 Docker uses a **Client-Server Architecture** to build, run, and manage containers.
 
