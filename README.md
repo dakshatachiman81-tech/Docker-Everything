@@ -1,8 +1,14 @@
 # 🐳 Docker-Everything
 
-\<p align="center"> \<img src="[https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker&logoColor=white](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker&logoColor=white)" /> \<img src="[https://img.shields.io/badge/Learning-Hands--On-orange](https://img.shields.io/badge/Learning-Hands--On-orange)" /> \<img src="[https://img.shields.io/badge/Projects-Real--World-green](https://img.shields.io/badge/Projects-Real--World-green)" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker&logoColor=white" />
+  <img src="https://img.shields.io/badge/Learning-Hands--On-orange" />
+  <img src="https://img.shields.io/badge/Projects-Real--World-green" />
+</p>
 
-\<p align="center"> A complete hands-on Docker learning repository covering fundamentals, container management, networking, storage, Docker Compose, registries, monitoring, Kubernetes orchestration, and practical projects. \</p>
+<p align="center">
+  A complete hands-on Docker learning repository covering fundamentals, container management, networking, storage, Docker Compose, registries, multi-stage builds, monitoring, logging, and practical projects.
+</p>
 
 ---
 
@@ -24,9 +30,10 @@ Each topic is organized into separate folders to make learning easier, more stru
 - Build multi-container applications using Docker Compose.
 - Understand Docker registries and image management.
 - Build optimized images using multi-stage Docker builds.
-- Monitor containers and troubleshoot application logs.
-- Understand Docker integration with Kubernetes.
-- Implement practical projects using Flask, Java, and Python.
+- Monitor container resource utilization and performance.
+- Understand Docker logging drivers and log management.
+- Troubleshoot container errors and application logs.
+- Containerize real-world applications using Flask, Java, and Python.
 
 ## 📂 Repository Structure
 
@@ -34,6 +41,7 @@ Each topic is organized into separate folders to make learning easier, more stru
 Docker-Everything/
 │
 ├── 01. Docker Architecture/
+│   ├── Docker Architecture.png
 │   └── README.md
 │
 ├── 02. Docker Installation/
@@ -70,20 +78,18 @@ Docker-Everything/
 ├── 09. Multi-Stage Docker Builds/
 │   └── README.md
 │
-├── 10. Monitoring and Logging in Docker/
+├── 10. Projects/
+│   ├── Flask Docker Project/
+│   ├── Java Docker Project/
+│   └── Python Docker Project/
 │
-├── 11. Docker with Kubernetes Orchestration/
-│
-└── 12. Projects/
-    ├── Flask Docker Project/
-    ├── Java Docker Project/
-    └── Python Docker Project/
+└── README.md
 ```
 
 ## 📚 Docker Learning Roadmap
 
 | No. | Topic                     | Description                                          |
-| --- | ------------------------- | ---------------------------------------------------- |
+| :-: | ------------------------- | ---------------------------------------------------- |
 | 01  | Docker Architecture       | Docker Engine, Client, Daemon, Images and Containers |
 | 02  | Docker Installation       | Docker Desktop and Docker environment setup          |
 | 03  | Docker Images             | Pulling, building, tagging and managing images       |
@@ -93,9 +99,7 @@ Docker-Everything/
 | 07  | Docker Compose            | Managing multi-container applications                |
 | 08  | Docker Registry           | Docker Hub, image repositories and registries        |
 | 09  | Multi-Stage Docker Builds | Optimizing Docker images                             |
-| 10  | Monitoring and Logging    | Container monitoring and troubleshooting             |
-| 11  | Docker with Kubernetes    | Container orchestration concepts                     |
-| 12  | Projects                  | Practical Flask, Java and Python projects            |
+| 10  | Projects                  | Practical Flask, Java and Python projects            |
 
 ## 🛠️ Tools and Technologies
 
@@ -107,7 +111,11 @@ Docker-Everything/
 | Docker Compose | Multi-container application management            |
 | Docker Hub     | Container image repository                        |
 | Linux          | Container environment and command-line operations |
-| Kubernetes     | Container orchestration                           |
+| Prometheus     | Container and infrastructure metrics monitoring   |
+| Grafana        | Monitoring dashboards and visualization           |
+| cAdvisor       | Container resource monitoring                     |
+| ELK Stack      | Centralized logging and log analysis              |
+| Fluentd        | Log collection and forwarding                     |
 | Flask          | Python web application framework                  |
 | Java           | Application development                           |
 | Python         | Application development and scripting             |
@@ -151,24 +159,28 @@ Explore each folder's README.md, understand the concepts, and practice the comma
 
 ## 💻 Important Docker Commands
 
-| Command                          | Description                      |
-| -------------------------------- | -------------------------------- |
-| `docker --version`               | Check Docker version             |
-| `docker info`                    | Display Docker information       |
-| `docker pull nginx`              | Pull an image                    |
-| `docker images`                  | List Docker images               |
-| `docker ps`                      | List running containers          |
-| `docker ps -a`                   | List all containers              |
-| `docker run -d nginx`            | Run a container in detached mode |
-| `docker logs <container>`        | View container logs              |
-| `docker exec -it <container> sh` | Access a container shell         |
-| `docker stop <container>`        | Stop a container                 |
-| `docker rm <container>`          | Remove a container               |
-| `docker rmi <image>`             | Remove an image                  |
-| `docker volume ls`               | List Docker volumes              |
-| `docker network ls`              | List Docker networks             |
-| `docker compose up -d`           | Start Compose services           |
-| `docker compose down`            | Stop Compose services            |
+| Command                          | Description                            |
+| -------------------------------- | -------------------------------------- |
+| `docker --version`               | Check Docker version                   |
+| `docker info`                    | Display Docker information             |
+| `docker pull nginx`              | Pull an image                          |
+| `docker images`                  | List Docker images                     |
+| `docker build -t myapp .`        | Build a Docker image                   |
+| `docker ps`                      | List running containers                |
+| `docker ps -a`                   | List all containers                    |
+| `docker run -d nginx`            | Run a container in detached mode       |
+| `docker logs <container>`        | View container logs                    |
+| `docker logs -f <container>`     | Follow live container logs             |
+| `docker stats`                   | Monitor container resource utilization |
+| `docker inspect <container>`     | Display container details              |
+| `docker exec -it <container> sh` | Access a container shell               |
+| `docker stop <container>`        | Stop a container                       |
+| `docker rm <container>`          | Remove a container                     |
+| `docker rmi <image>`             | Remove an image                        |
+| `docker volume ls`               | List Docker volumes                    |
+| `docker network ls`              | List Docker networks                   |
+| `docker compose up -d`           | Start Compose services                 |
+| `docker compose down`            | Stop Compose services                  |
 
 ## 🧪 Hands-On Practice
 
@@ -177,14 +189,46 @@ This repository focuses on practical implementation rather than theory alone.
 Every topic includes learning and experimentation through:
 
 - Docker commands and their practical usage.
-- Image and container management.
+- Image creation, tagging and management.
+- Container lifecycle management.
 - Networking and container connectivity.
 - Volume creation and persistent storage.
 - Multi-container application deployment.
 - Docker Compose configuration.
 - Image building and optimization.
 - Application containerization.
-- Troubleshooting and debugging.
+- Container resource monitoring.
+- Docker logging and troubleshooting.
+- Real-world application deployment.
+
+## 🔍 Monitoring and Logging
+
+Monitoring and logging are important aspects of managing Docker containers in production environments.
+
+**Monitoring:**
+
+- Container CPU and memory utilization.
+- Network and disk I/O.
+- Container health and status.
+- Resource consumption and performance.
+
+**Logging:**
+
+- Application and container logs.
+- Docker logging drivers.
+- Log collection and management.
+- Application error troubleshooting.
+
+**Commonly Used Tools:**
+
+| Tool                   | Purpose                       |
+| ---------------------- | ----------------------------- |
+| Prometheus             | Metrics collection            |
+| Grafana                | Metrics visualization         |
+| cAdvisor               | Container monitoring          |
+| ELK Stack              | Centralized log management    |
+| Fluentd                | Log collection and forwarding |
+| Docker Logging Drivers | Container log management      |
 
 ## 📖 Official Documentation
 
@@ -193,18 +237,19 @@ Every topic includes learning and experimentation through:
 - [Docker CLI Reference](https://docs.docker.com/reference/cli/docker/)
 - [Docker Compose Documentation](https://docs.docker.com/compose/)
 - [Docker Hub](https://hub.docker.com/)
-- [Kubernetes Documentation](https://kubernetes.io/docs/)
+- [Prometheus Documentation](https://prometheus.io/docs/)
+- [Grafana Documentation](https://grafana.com/docs/)
+- [cAdvisor GitHub Repository](https://github.com/google/cadvisor)
+- [Elastic Stack Documentation](https://www.elastic.co/guide/index.html)
 
-## 👩‍💻 Author
+👩‍💻 Author
 
-**Dakshata Chiman**
+Dakshata Chiman
 
-- GitHub: [dakshatachiman81-tech](https://github.com/dakshatachiman81-tech)
+GitHub: dakshatachiman81-tech
 
----
-
-\<p align="center">
-&#x20; \<b>Learn • Build • Containerize • Deploy\</b>
-&#x20; \<br>\<br>
-&#x20; \<i>Learning Docker through concepts, commands, and real-world projects.\</i>
-\</p>
+<p align="center">
+  <b>Learn • Build • Containerize • Deploy • Monitor</b>
+  <br><br>
+  <i>Learning Docker through concepts, commands, and real-world projects.</i>
+</p>
