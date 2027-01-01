@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Django Task Manager</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #f2f4f7;
+        margin: 0;
+        padding: 40px;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #092e20;
+      }
+
+      input {
+        padding: 12px;
+        width: 70%;
+      }
+
+      button {
+        padding: 12px;
+        cursor: pointer;
+      }
+
+      .task {
+        padding: 12px;
+        margin-top: 10px;
+        background: #f2f4f7;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .completed {
+        text-decoration: line-through;
+        color: gray;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Django Task Manager</h1>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <input
+          type="text"
+          name="title"
+          placeholder="Enter your task"
+          required
+        />
+
+        <button type="submit">Add Task</button>
+      </form>
+
+      <h3>My Tasks</h3>
+
+      {% for task in tasks %}
+
+      <div class="task">
+        <span class="{% if task.completed %}completed{% endif %}">
+          {{ task.title }}
+        </span>
+
+        <div>
+          <form
+            method="POST"
+            action="{% url 'complete_task' task.id %}"
+            style="display: inline"
+          >
+            {% csrf_token %}
+
+            <button type="submit">
+              {% if task.completed %} Undo {% else %} Complete {% endif %}
+            </button>
+          </form>
+
+          <form
+            method="POST"
+            action="{% url 'delete_task' task.id %}"
+            style="display: inline"
+          >
+            {% csrf_token %}
+
+            <button type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+
+      {% empty %}
+
+      <p>No tasks available. Add your first task!</p>
+
+      {% endfor %}
+    </div>
+  </body>
+</html>
